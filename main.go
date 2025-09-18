@@ -4,27 +4,25 @@ import (
 	"fmt"
 	"log"
 	"sync"
-
 	"github.com/Andrew-LC/backtesting-engine/utils"
 	"github.com/Andrew-LC/backtesting-engine/strategies"
 	"github.com/Andrew-LC/backtesting-engine/model"
 )
 
 func main() {
-	var totalMoney float64 = 10000
-
-	data, err := utils.LoadCSV("data/^RUT_historical_data.csv")
+	config, err := utils.LoadConfig("config/config.yaml")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	strategiesList := []models.Strategy{
-		strategies.SimpleMovingAverage{ShortPeriod: 5, LongPeriod: 20},
-		strategies.SimpleMovingAverage{ShortPeriod: 10, LongPeriod: 30},
-		strategies.SimpleMovingAverage{ShortPeriod: 15, LongPeriod: 60},
-		strategies.SimpleMovingAverage{ShortPeriod: 20, LongPeriod: 50},
-		strategies.SimpleMovingAverage{ShortPeriod: 30, LongPeriod: 100},
-		strategies.SimpleMovingAverage{ShortPeriod: 50, LongPeriod: 200}, 
+	strategiesList := []models.Strategy{}
+	for _, s := range config.Strategies {
+		if s.Type == "SMA" {
+			strategiesList = append(strategiesList, strategies.SimpleMovingAverage{
+				ShortPeriod: s.Short,
+				LongPeriod:  s.Long,
+			})
+		}
 	}
 
 	var wg sync.WaitGroup
@@ -34,7 +32,7 @@ func main() {
 		wg.Add(1)
 		go func(s models.Strategy) {
 			defer wg.Done()
-			res, err := s.Run(data)
+			res, err := s.Run(config.DataSet)
 			if err != nil {
 				return
 			}
@@ -45,22 +43,46 @@ func main() {
 	wg.Wait()
 	close(results)
 
+	totalCapital := config.Capital
+
 	fmt.Println("=== Parallel Backtest Results ===")
+
+	i := 0
 	for res := range results {
-		net := res.Profit                
-		finalCapital := totalMoney + net 
+		net := res.Profit
+		finalCapital := totalCapital + net
 		strat := res.Strategy
 
 		status := "Profit"
 		if net < 0 {
 			status = "Loss"
 		}
-
 		if net == 0 {
 			status = "Neutral"
 		}
 
 		fmt.Printf("Strategy %s → Final: %.2f (%s: %.2f)\n",
 			strat, finalCapital, status, net)
+
+		for _, t := range res.Trades {
+			fmt.Printf("Date:%s Trade: %s at %.2f (Index %d)\n", t.Date, t.Side, t.Price, t.Index)
+		}
+
+		fmt.Printf("--------------------")
+
+		csvFilename := fmt.Sprintf("%s_%d_backtest.csv", strat, i)
+		err := utils.ExportResultCSV(res, csvFilename)
+		if err != nil {
+			fmt.Printf("Failed to export CSV for %s: %v\n", strat, err)
+		} else {
+			fmt.Printf("CSV exported: %s --------------------\n", csvFilename)
+		}
+
+
+
+		// Optionally plot backtest
+		// filename := fmt.Sprintf("%s_backtest_%d.png", res.Strategy, i)
+		// utils.PlotBacktest(res, config.DataSet, finalCapital, filename, true)
+		i++
 	}
 }

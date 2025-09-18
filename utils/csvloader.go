@@ -4,18 +4,11 @@ import (
 	"encoding/csv"
 	"os"
 	"strconv"
+	"github.com/Andrew-LC/backtesting-engine/model"
 )
 
-type Data struct {
-	Date      string
-	Open      float64
-	High      float64
-	Low       float64
-	Close     float64
-	Volume    float64
-}
 
-func LoadCSV(filename string) ([]Data, error) {
+func LoadCSV(filename string) ([]models.Data, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
@@ -28,7 +21,7 @@ func LoadCSV(filename string) ([]Data, error) {
 		return nil, err
 	}
 
-	var data []Data
+	var data []models.Data
 
 	for _, record := range records {
 		if len(record) < 6 {
@@ -45,7 +38,7 @@ func LoadCSV(filename string) ([]Data, error) {
 		closePrice, _ := strconv.ParseFloat(record[1], 64)
 		volume, _ := strconv.ParseFloat(record[5], 64)
 
-		data = append(data, Data{
+		data = append(data, models.Data{
 			Date:  record[0],
 			Open:  open,
 			High:  high,
