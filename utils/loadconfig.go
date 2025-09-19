@@ -3,7 +3,7 @@ package utils
 import (
 	"os"
 	"gopkg.in/yaml.v3"
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/model"
 )
 
 func LoadConfig(filename string) (models.Config, error) {

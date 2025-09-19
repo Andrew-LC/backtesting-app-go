@@ -8,7 +8,7 @@ import (
 	"time"
 	"image/color"
 
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/model"
 	"gonum.org/v1/plot"
 	"gonum.org/v1/plot/plotter"
 	"gonum.org/v1/plot/vg"
@@ -32,7 +32,6 @@ func datesToXY(data []models.Data, values []float64, offset int) plotter.XYs {
 	return pts
 }
 
-// PlotBacktest plots historical prices and SMA lines
 func PlotBacktest(res models.Result, data []models.Data, profit float64, filename string, autoOpen bool) {
 	p := plot.New()
 	p.Title.Text = fmt.Sprintf("Backtest Result: %s (Profit: %.2f)", res.Strategy, profit)
@@ -68,6 +67,8 @@ func PlotBacktest(res models.Result, data []models.Data, profit float64, filenam
 	}
 
 	// Save plot
+	outDir := "output/plots"
+	filename = fmt.Sprintf("%s/%s", outDir, filename)
 	if err := p.Save(12*vg.Inch, 6*vg.Inch, filename); err != nil {
 		log.Fatal(err)
 	}

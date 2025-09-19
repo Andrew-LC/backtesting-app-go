@@ -1,0 +1,23 @@
+package web
+
+import (
+	"backtesting-engine/web/components"
+)
+
+templ Index(c components.ChartData) {
+	<!DOCTYPE html>
+	<html lang="en">
+		@components.Header()
+		<body class="bg-slate-100 text-slate-800 antialiased">
+			<main class="max-w-5xl mx-auto p-6 md:p-8">
+				<h1 class="text-3xl font-bold text-slate-900 mb-6">Dashboard</h1>
+
+				@components.CSVInput("csv-input")
+				
+				<div class="bg-white p-6 rounded-lg shadow-lg">
+					@components.Chart(c)
+				</div>
+			</main>
+		</body>
+	</html>
+}

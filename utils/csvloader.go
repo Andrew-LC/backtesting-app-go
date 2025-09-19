@@ -4,7 +4,7 @@ import (
 	"encoding/csv"
 	"os"
 	"strconv"
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/model"
 )
 
 

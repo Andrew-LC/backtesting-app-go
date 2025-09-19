@@ -1,10 +1,9 @@
-module github.com/Andrew-LC/backtesting-engine
+module backtesting-engine
 
-go 1.23.0
-
-toolchain go1.24.7
+go 1.24.7
 
 require (
+	github.com/a-h/templ v0.3.943
 	gonum.org/v1/plot v0.16.0
 	gopkg.in/yaml.v3 v3.0.1
 )

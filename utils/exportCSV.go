@@ -6,11 +6,16 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/model"
 )
 
-// ExportResultCSVWithDates exports only rows with real calendar dates
 func ExportResultCSV(result models.Result, filename string) error {
+	outDir := "output/csv"
+	if err := os.MkdirAll(outDir, os.ModePerm); err != nil {
+		return fmt.Errorf("failed to create directory: %w", err)
+	}
+	filename = fmt.Sprintf("%s/%s", outDir, filename)
+
 	file, err := os.Create(filename)
 	if err != nil {
 		return fmt.Errorf("failed to create CSV file: %w", err)

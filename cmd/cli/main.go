@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"log"
 	"sync"
-	"github.com/Andrew-LC/backtesting-engine/utils"
-	"github.com/Andrew-LC/backtesting-engine/strategies"
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/utils"
+	"backtesting-engine/strategies"
+	"backtesting-engine/model"
 )
 
 func main() {
@@ -81,8 +81,8 @@ func main() {
 
 
 		// Optionally plot backtest
-		// filename := fmt.Sprintf("%s_backtest_%d.png", res.Strategy, i)
-		// utils.PlotBacktest(res, config.DataSet, finalCapital, filename, true)
+		filename := fmt.Sprintf("%s_backtest_%d.png", res.Strategy, i)
+		utils.PlotBacktest(res, config.DataSet, finalCapital, filename, false)
 		i++
 	}
 }

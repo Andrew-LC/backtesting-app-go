@@ -2,7 +2,7 @@ package strategies
 
 import (
 	"errors"
-	"github.com/Andrew-LC/backtesting-engine/model"
+	"backtesting-engine/model"
 )
 
 type SimpleMovingAverage struct {
