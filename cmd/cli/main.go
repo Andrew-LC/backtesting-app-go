@@ -19,11 +19,16 @@ func main() {
 	for _, s := range config.Strategies {
 		if s.Type == "SMA" {
 			strategiesList = append(strategiesList, strategies.SimpleMovingAverage{
-				ShortPeriod: s.Short,
-				LongPeriod:  s.Long,
+				ShortPeriod:  s.Short,
+				LongPeriod:   s.Long,
+				InitialCap:   config.Capital,
+				PositionSize: config.PositionSize,
+				StopLoss:     config.StopLoss,
+				TakeProfit:   config.TakeProfit,
 			})
 		}
 	}
+
 
 	var wg sync.WaitGroup
 	results := make(chan models.Result, len(strategiesList))
@@ -52,6 +57,7 @@ func main() {
 		net := res.Profit
 		finalCapital := totalCapital + net
 		strat := res.Strategy
+		winRate := res.WinRate
 
 		status := "Profit"
 		if net < 0 {
@@ -61,11 +67,11 @@ func main() {
 			status = "Neutral"
 		}
 
-		fmt.Printf("Strategy %s → Final: %.2f (%s: %.2f)\n",
-			strat, finalCapital, status, net)
+		fmt.Printf("Strategy %s → Final: %.2f (%s: %.2f) | Win Rate: %.2f\n",
+			strat, finalCapital, status, net, winRate)
 
 		for _, t := range res.Trades {
-			fmt.Printf("Date:%s Trade: %s at %.2f (Index %d)\n", t.Date, t.Side, t.Price, t.Index)
+			fmt.Printf("Time:%s Trade: %s at %.2f (Index %d)\n", t.Time, t.Side, t.Price, t.Index)
 		}
 
 		fmt.Printf("--------------------")

@@ -22,7 +22,7 @@ func datesToXY(data []models.Data, values []float64, offset int) plotter.XYs {
 		if idx >= len(data) {
 			break
 		}
-		t, err := time.Parse("2006-01-02", data[idx].Date) // adjust format
+		t, err := time.Parse("2006-01-02", data[idx].Time) // adjust format
 		if err != nil {
 			log.Fatal(err)
 		}
@@ -35,7 +35,7 @@ func datesToXY(data []models.Data, values []float64, offset int) plotter.XYs {
 func PlotBacktest(res models.Result, data []models.Data, profit float64, filename string, autoOpen bool) {
 	p := plot.New()
 	p.Title.Text = fmt.Sprintf("Backtest Result: %s (Profit: %.2f)", res.Strategy, profit)
-	p.X.Label.Text = "Date"
+	p.X.Label.Text = "Time"
 	p.Y.Label.Text = "Price"
 
 	// Use TimeTicks to display readable dates

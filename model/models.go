@@ -1,12 +1,12 @@
 package models
 
 type Data struct {
-	Date      string
-	Open      float64
-	High      float64
-	Low       float64
-	Close     float64
-	Volume    float64
+	Time      string    `json:"time"`
+	Open      float64   `json:"open"`
+	High      float64   `json:"high"` 
+	Low       float64   `json:"low"`
+	Close     float64   `json:"close"`
+	Volume    float64   `json:"volume,omitempty"`
 }
 
 type Strategy interface {
@@ -16,9 +16,10 @@ type Strategy interface {
 // Trade represents a buy/sell action
 type Trade struct {
 	Side   string  // "BUY" or "SELL"
-	Date   string
+	Time   string
 	Price  float64 // execution price
 	Index  int     // index in the dataset
+	Quantity float64
 }
 
 type Result struct {
@@ -31,6 +32,12 @@ type Result struct {
 	ShortSMA []float64
 	LongSMA []float64
 	SMAOffset int
+
+	TotalTrades float64
+	WinTrade float64
+	WinRate float64
+	AvgWin float64
+	AvgLoss float64
 }
 
 type StrategyConfig struct {
@@ -40,9 +47,12 @@ type StrategyConfig struct {
 }
 
 type Config struct {
-    Capital    float64          `yaml:"capital"`
-    Strategies []StrategyConfig `yaml:"strategies"`
-    Dataset    string           `yaml:"dataset"`
-    DataSet    []Data           `yaml:"-"`  
-    Workers    int              `yaml:"workers"`
+	Capital       float64          `yaml:"capital"`
+	PositionSize  float64          `yaml:"position_size"`
+	StopLoss      float64          `yaml:"stop_loss"`
+	TakeProfit    float64          `yaml:"take_profit"`
+	Strategies    []StrategyConfig `yaml:"strategies"`
+	Dataset       string           `yaml:"dataset"`
+	DataSet       []Data           `yaml:"-"`  
+	Workers       int              `yaml:"workers"`
 }

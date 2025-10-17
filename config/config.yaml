@@ -1,4 +1,7 @@
 capital: 10000
+position_size: 10
+stop_loss: 2
+take_profit: 5
 
 strategies:
   - type: SMA
@@ -9,7 +12,7 @@ strategies:
     long: 30
   - type: SMA
     short: 50
-    long: 200
+    long: 100
 
 dataset: "data/^RUT_historical_data.csv"
 
