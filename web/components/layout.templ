@@ -10,6 +10,30 @@ templ Layout(title string) {
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              dark: {
+                50: '#f9fafb',
+                100: '#f3f4f6',
+                200: '#e5e7eb',
+                300: '#d1d5db',
+                400: '#9ca3af',
+                500: '#6b7280',
+                600: '#4b5563',
+                700: '#374151',
+                800: '#1f2937',
+                900: '#111827',
+                950: '#030712'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script>
       let strategyCounter = 0;
 
       function addStrategy(type, name) {
@@ -22,12 +46,12 @@ templ Layout(title string) {
       periodsHTML = `
       <div class="grid grid-cols-2 gap-2">
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Short Period</label>
-	  <input type="number" name="${id}_short" value="10" min="1" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Short Period</label>
+	  <input type="number" name="${id}_short" value="10" min="1" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Long Period</label>
-	  <input type="number" name="${id}_long" value="50" min="2" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Long Period</label>
+	  <input type="number" name="${id}_long" value="50" min="2" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
       </div>
       `;
@@ -36,12 +60,12 @@ templ Layout(title string) {
       periodsHTML = `
       <div class="grid grid-cols-2 gap-2">
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Short Period</label>
-	  <input type="number" name="${id}_short" value="12" min="1" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Short Period</label>
+	  <input type="number" name="${id}_short" value="12" min="1" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Long Period</label>
-	  <input type="number" name="${id}_long" value="26" min="2" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Long Period</label>
+	  <input type="number" name="${id}_long" value="26" min="2" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
       </div>
       `;
@@ -50,14 +74,14 @@ templ Layout(title string) {
       periodsHTML = `
       <div class="grid grid-cols-2 gap-2">
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">RSI Period</label>
-	  <input type="number" name="${id}_period" value="14" min="1" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">RSI Period</label>
+	  <input type="number" name="${id}_period" value="14" min="1" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Oversold/Overbought</label>
+	  <label class="block text-xs text-gray-400 mb-1">Oversold/Overbought</label>
 	  <div class="flex gap-1">
-	    <input type="number" name="${id}_oversold" value="30" min="0" max="100" required placeholder="30" class="w-1/2 px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
-	    <input type="number" name="${id}_overbought" value="70" min="0" max="100" required placeholder="70" class="w-1/2 px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	    <input type="number" name="${id}_oversold" value="30" min="0" max="100" required placeholder="30" class="w-1/2 px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
+	    <input type="number" name="${id}_overbought" value="70" min="0" max="100" required placeholder="70" class="w-1/2 px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	  </div>
 	</div>
       </div>
@@ -67,16 +91,16 @@ templ Layout(title string) {
       periodsHTML = `
       <div class="grid grid-cols-3 gap-2">
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Fast</label>
-	  <input type="number" name="${id}_fast" value="12" min="1" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Fast</label>
+	  <input type="number" name="${id}_fast" value="12" min="1" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Slow</label>
-	  <input type="number" name="${id}_slow" value="26" min="2" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Slow</label>
+	  <input type="number" name="${id}_slow" value="26" min="2" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
 	<div>
-	  <label class="block text-xs text-gray-600 mb-1">Signal</label>
-	  <input type="number" name="${id}_signal" value="9" min="1" required class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"/>
+	  <label class="block text-xs text-gray-400 mb-1">Signal</label>
+	  <input type="number" name="${id}_signal" value="9" min="1" required class="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"/>
 	</div>
       </div>
       `;
@@ -84,16 +108,16 @@ templ Layout(title string) {
       }
 
       const strategyHTML = `
-      <div id="${id}" class="bg-white border-2 border-blue-200 rounded-lg p-4 relative">
+      <div id="${id}" class="bg-gray-800 border-2 border-blue-600 rounded-lg p-4 relative hover:border-blue-400 transition-colors">
 	<input type="hidden" name="${id}_type" value="${type}"/>
-	<button type="button" onclick="removeStrategy('${id}')" class="absolute top-2 right-2 text-gray-400 hover:text-red-600 transition-colors">
+	<button type="button" onclick="removeStrategy('${id}')" class="absolute top-2 right-2 text-gray-500 hover:text-red-500 transition-colors">
 	  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 	    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 	  </svg>
 	</button>
 	<div class="mb-3">
-	  <h4 class="font-semibold text-gray-900">${name}</h4>
-	  <p class="text-xs text-gray-500">Strategy #${strategyCounter}</p>
+	  <h4 class="font-semibold text-white">${name}</h4>
+	  <p class="text-xs text-gray-400">Strategy #${strategyCounter}</p>
 	</div>
 	${periodsHTML}
       </div>
@@ -111,7 +135,7 @@ templ Layout(title string) {
       function updateEmptyState() {
       const container = document.getElementById('selected-strategies');
       const emptyState = document.getElementById('empty-state');
-      const hasStrategies = container.children.length > 1; // > 1 because empty-state is a child
+      const hasStrategies = container.children.length > 1;
       
       if (emptyState) {
       emptyState.style.display = hasStrategies ? 'none' : 'flex';
@@ -119,7 +143,7 @@ templ Layout(title string) {
       }
     </script>
   </head>
-  <body class="bg-gray-50 min-h-screen">
+  <body class="bg-gray-950 min-h-screen text-gray-100">
     { children... }
   </body>
 </html>

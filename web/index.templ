@@ -11,8 +11,8 @@ templ Index() {
     <div class="container mx-auto px-4 py-8 max-w-7xl">
       <!-- Header -->
       <div class="mb-8">
-	<h1 class="text-4xl font-bold text-gray-900 mb-2">Parallel Backtesting Engine</h1>
-	<p class="text-gray-600">Build your strategy portfolio and run parallel backtesting simulations</p>
+	<h1 class="text-5xl font-bold text-white mb-2 bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Parallel Backtesting Engine</h1>
+	<p class="text-gray-400 text-lg">Build your strategy portfolio and run parallel backtesting simulations</p>
       </div>
 
       <form
@@ -27,46 +27,46 @@ templ Index() {
 	<!-- Left Column: Configuration -->
 	<div class="lg:col-span-2 space-y-6">
 	  <!-- Upload Section -->
-	  <div class="bg-white rounded-lg shadow-md p-6">
-	    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Upload Data</h2>
+	  <div class="bg-gray-900 rounded-lg shadow-2xl p-6 border border-gray-800">
+	    <h2 class="text-2xl font-semibold text-white mb-4">Upload Data</h2>
 	    <div class="space-y-4">
-	      <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors">
+	      <div class="border-2 border-dashed border-gray-700 rounded-lg p-8 text-center hover:border-blue-500 hover:bg-gray-800 transition-colors cursor-pointer">
 		<input
 		 type="file"
 		 name="dataset"
 		 accept=".csv"
 		 required
-		 class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+		 class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
 		 />
-		<p class="mt-2 text-sm text-gray-500">CSV file with OHLCV data</p>
+		<p class="mt-2 text-sm text-gray-400">CSV file with OHLCV data</p>
 	      </div>
 
 	      <!-- Global Parameters -->
 	      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 		<div>
-		  <label class="block text-sm font-medium text-gray-700 mb-2">Initial Capital ($)</label>
+		  <label class="block text-sm font-medium text-gray-300 mb-2">Initial Capital ($)</label>
 		  <input
 		   type="number"
 		   name="initial_capital"
 		   value="10000"
 		   min="100"
 		   required
-		   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+		   class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 		   />
 		</div>
 		<div>
-		  <label class="block text-sm font-medium text-gray-700 mb-2">Position Size</label>
+		  <label class="block text-sm font-medium text-gray-300 mb-2">Position Size</label>
 		  <input
 		   type="number"
 		   name="position_size"
 		   value="100"
 		   min="1"
 		   required
-		   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+		   class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 		   />
 		</div>
 		<div>
-		  <label class="block text-sm font-medium text-gray-700 mb-2">Stop Loss ($)</label>
+		  <label class="block text-sm font-medium text-gray-300 mb-2">Stop Loss ($)</label>
 		  <input
 		   type="number"
 		   name="stop_loss"
@@ -74,11 +74,11 @@ templ Index() {
 		   min="0.1"
 		   step="0.1"
 		   required
-		   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+		   class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 		   />
 		</div>
 		<div>
-		  <label class="block text-sm font-medium text-gray-700 mb-2">Take Profit ($)</label>
+		  <label class="block text-sm font-medium text-gray-300 mb-2">Take Profit ($)</label>
 		  <input
 		   type="number"
 		   name="take_profit"
@@ -86,7 +86,7 @@ templ Index() {
 		   min="0.1"
 		   step="0.1"
 		   required
-		   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+		   class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 		   />
 		</div>
 	      </div>
@@ -96,18 +96,18 @@ templ Index() {
 
 	      <button
 	       type="submit"
-	       class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-md transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+	       class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-md transition-all shadow-lg hover:shadow-blue-500/50 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed"
 		>
 		Run Parallel Backtest
 	      </button>
 
 	      <div id="upload-indicator" class="htmx-indicator text-center">
 		<div class="inline-flex items-center">
-		  <svg class="animate-spin h-5 w-5 mr-3 text-blue-600" viewBox="0 0 24 24">
+		  <svg class="animate-spin h-5 w-5 mr-3 text-blue-500" viewBox="0 0 24 24">
 		    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
 		    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
 		  </svg>
-		  <span class="text-gray-700">Processing...</span>
+		  <span class="text-gray-300">Processing...</span>
 		</div>
 	      </div>
 	    </div>
@@ -127,11 +127,11 @@ templ Index() {
 }
 
 templ EmptyState() {
-  <div class="bg-white rounded-lg shadow-md p-12 text-center">
-    <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <div class="bg-gray-900 rounded-lg shadow-2xl p-12 text-center border border-gray-800">
+    <svg class="mx-auto h-16 w-16 text-gray-700 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
     </svg>
-    <h3 class="text-lg font-medium text-gray-900 mb-2">No Results Yet</h3>
-    <p class="text-gray-500">Upload a CSV file and run a backtest to see results</p>
+    <h3 class="text-lg font-medium text-white mb-2">No Results Yet</h3>
+    <p class="text-gray-400">Upload a CSV file and run a backtest to see results</p>
   </div>
 }
